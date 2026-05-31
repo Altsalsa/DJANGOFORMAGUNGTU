@@ -15,4 +15,4 @@ def index(request):
         }
         
         
-        return render(request, 'registrasi/index.html', context)
+    return render(request, 'registrasi/index.html', context)

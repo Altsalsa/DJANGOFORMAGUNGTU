@@ -4,140 +4,136 @@ body {
     padding: 0;
     font-family: 'Segoe UI', sans-serif;
     min-height: 100vh;
-
     display: flex;
     flex-direction: column;
+    /* Gradasi pink lembut ke lavender murni agar mewah dan tidak monoton */
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #f3e5f5 100%);
+    color: #495057;
 }
 
 /* CONTENT */
 .content-wrapper {
     flex: 1;
-    padding-top: 40px;
+    /*padding-top: 40px; */
     padding-bottom: 40px;
-
 }
 
 /* LOGIN CARD */
-
 .login-card {
-    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.95); /* Sedikit transparan agar menyatu dengan background */
     border-radius: 20px;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-
-    border: none;
+    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1); /* Shadow dengan tint pink tipis */
+    border: 1px solid rgba(255, 133, 162, 0.2);
 }
-
-
 
 /* TITLE */
 .login-title {
-    color: #fb660a;
+    color: #d63384; /* Deep Pink */
     font-weight: bold;
 }
 
 /* LABEL */
 .form-label {
+    color: #5c5c5c;
     font-weight: 600;
     margin-bottom: 8px;
 }
-
 /* INPUT */
 .form-control {
     height: 50px;
     border-radius: 12px;
-    border: 1px solid #f15e19;
+    border: 1px solid #f48fb1; /* Soft pink border */
     padding-left: 15px;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+    background-color: #ffffff; /* Sudah diperbaiki */
 }
 
 .form-control:focus {
-    border-color: #fb660a;
-    box-shadow: 0 0 0 0.2rem rgba(251, 102, 10, 0.25);
+    border-color: #d63384;
+    box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.2); /* Efek glow pink saat diklik */
 }
 
 /* BUTTON */
 .btn-login {
-    background-color: #fb660a;
+    background: linear-gradient(135deg, #ff6584 0%, #d63384 100%); /* Gradasi pada tombol */
     color: white;
     height: 50px;
     border-radius: 12px;
     font-weight: bold;
     border: none;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
 }
 
 .btn-login:hover {
-    background-color: #e65c00;
+    background: linear-gradient(135deg, #d63384 0%, #b01a68 100%);
     color: white;
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(214, 51, 132, 0.4);
 }
 
 /* NAVBAR */
 .navbar {
-    background-color: #fb660a !important;
+    background: linear-gradient(90deg, #d63384 0%, #ff6584 100%) !important; /* Gradasi horizontal */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .navbar-brand {
     color: rgb(255, 255, 255) !important;
     font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
 
 .nav-link {
     color: white !important;
+    opacity: 0.9;
+}
+.nav-link:hover {
+    opacity: 1;
 }
 
 /* FOOTER */
 .footer {
-    background-color: #fb660a;
+    background-color: #d63384;
     color: white;
     text-align: center;
-
     padding: 15px 10px;
-
     width: 100%;
-
     margin-top: auto;
 }
 
 /* MOBILE */
 @media (max-width: 576px) {
-
     .login-card {
         padding: 25px !important;
     }
-
     .login-title {
         font-size: 24px;
     }
-
     .form-control {
         height: 45px;
     }
-
     .btn-login {
         height: 45px;
     }
-
     .footer {
         font-size: 14px;
         padding: 12px;
     }
 }
 
-
 /* CONTACT CARD */
 .contact-card {
-    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.95);
     padding: 40px;
     border-radius: 25px;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 35px rgba(214, 51, 132, 0.08);
+    border: 1px solid rgba(255, 133, 162, 0.2);
 }
 
 /* TITLE */
 .contact-title {
-    color: #fb660a;
+    color: #d63384;
     font-weight: bold;
 }
 
@@ -151,6 +147,7 @@ body {
     display: block;
     margin-bottom: 8px;
     font-weight: 600;
+    color: #5c5c5c;
 }
 
 /* INPUT */
@@ -158,12 +155,10 @@ body {
 .form-wrapper textarea,
 .form-wrapper select {
     width: 100%;
-    border: 1px solid #ddd;
+    border: 1px solid #f48fb1;
     border-radius: 12px;
-
     padding: 12px 15px;
-
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 /* INPUT FOCUS */
@@ -171,70 +166,57 @@ body {
 .form-wrapper textarea:focus,
 .form-wrapper select:focus {
     outline: none;
-
-    border-color: #fb660a;
-
-    box-shadow: 0 0 0 0.2rem rgba(251, 102, 10, 0.2);
+    border-color: #d63384;
+    box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.2);
 }
 
 /* BUTTON */
 .btn-kirim {
-    background-color: #fb660a;
+    background: linear-gradient(135deg, #ff6584 0%, #d63384 100%);
     color: white;
-
     padding: 12px;
-
     border-radius: 12px;
-
     font-weight: bold;
-
     border: none;
-
-    transition: 0.3s;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
 }
 
 .form-control::placeholder {
-    color: #b5b5b5;
+    color: #cbb2bc;
     font-size: 14px;
 }
 
 .btn-kirim:hover {
-    background-color: #e65c00;
-
+    background: linear-gradient(135deg, #d63384 0%, #b01a68 100%);
     color: white;
-
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(214, 51, 132, 0.4);
 }
 
 /* MOBILE */
 @media (max-width: 576px) {
-
     .contact-card {
         padding: 25px;
     }
-
     .contact-title {
         font-size: 28px;
     }
 }
 
-/* Menyelaraskan border dan radius untuk elemen select dan textarea registrasi */
-select.form-control,
-textarea.form-control {
-    border: 1px solid #f15e19;
-    border-radius: 12px;
-    padding: 12px 15px;
+/* 1. MEMBUAT KOTAK BESAR DI BELAKANG MENYATU DENGAN BACKGROUND PALING LUAR */
+.content-wrapper > .container,
+.content-wrapper > div:not(.contact-card):not(.login-card) {
+    background: transparent !important; /* Membuatnya transparan agar menyatu dengan body */
+    border: none !important;            /* Menghilangkan garis pinggir kotak besar */
+    box-shadow: none !important;        /* Menghilangkan bayangan kotak besar */
 }
 
-/* Memastikan efek focus warna oranye bekerja pada elemen select dan textarea */
-select.form-control:focus,
-textarea.form-control:focus {
-    border-color: #fb660a;
-    box-shadow: 0 0 0 0.2rem rgba(251, 102, 10, 0.25);
-    outline: none;
-}
-
-/* Mengatur warna teks bawaan (placeholder) pada dropdown select sebelum dipilih */
-select.form-control:invalid {
-    color: #b5b5b5;
+/* 2. MEMASTIKAN CARD FORM DI TENGAH TETAP BERWARNA PUTIH BERSIH */
+.content-wrapper .contact-card, 
+.content-wrapper .login-card {
+    background: #ffffff !important;     /* Mengunci warna putih pada card form */
+    border: 1px solid rgba(255, 133, 162, 0.2) !important;
+    box-shadow: 0 12px 35px rgba(214, 51, 132, 0.08) !important;
 }
