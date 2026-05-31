@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{Judul}}{% endblock head_title %}
+
+{% block contents %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="contact-card">
+
+                <div class="text-center mb-4">
+                    <h1 class="contact-title">
+                        Form Registrasi
+                    </h1>
+
+                    <p class="text-muted">
+                        Form Registrasi Mahasiswa Baru
+                    </p>
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="nama" class="form-label fw-semibold">
+                            Nama Lengkap <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" name="nama" id="nama" class="form-control"
+                            placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">
+                            Email <span class="text-danger">*</span>
+                        </label>
+                        <input type="email" name="email" id="email" class="form-control"
+                            placeholder="Masukkan email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="no_hp" class="form-label fw-semibold">
+                            No HP <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" name="no_hp" id="no_hp" class="form-control" 
+                            placeholder="Masukkan nomor HP" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="prodi" class="form-label fw-semibold">
+                            Program Studi <span class="text-danger">*</span>
+                        </label>
+                        <select name="prodi" id="prodi" class="form-select form-control" style="height: auto;" required>
+                            <option value="" disabled selected>Pilih Program Studi</option>
+                            <option value="Sains Data">Sains Data</option>
+                            <option value="Teknik Informatika">Teknik Informatika</option>
+                            <option value="Sistem Informasi">Sistem Informasi</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="alamat" class="form-label fw-semibold">
+                            Alamat <span class="text-danger">*</span>
+                        </label>
+                        <textarea name="alamat" id="alamat" class="form-control" rows="3" 
+                            style="height: auto;" placeholder="Masukkan alamat" required></textarea>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-kirim">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+
+                </form>
+
+                {% if data_reg %}
+                <div class="alert alert-success mt-4">
+                    <h5 class="mb-3">Data Registrasi</h5>
+
+                    <p class="mb-1">
+                        <strong>Nama :</strong> {{ data_reg.nama }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Email :</strong> {{ data_reg.email }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>No HP :</strong> {{ data_reg.no_hp }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Prodi :</strong> {{ data_reg.prodi }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Alamat :</strong> {{ data_reg.alamat }}
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const noHp = document.getElementById("no_hp");
+
+        noHp.addEventListener("input", function () {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+    });
+</script>
+
+{% endblock contents %}
